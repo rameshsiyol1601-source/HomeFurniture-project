@@ -1,0 +1,538 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    <title>terms page</title>
+
+
+
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+        line-height: 1.7;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .terms-hero {
+        height: 150px;
+
+        background:
+            linear-gradient(
+                rgba(0, 0, 0, 0.60),
+                rgba(0, 0, 0, 0.60)
+            ),
+            url("{% static 'image/terms.jpg' %}");
+
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        color: white;
+    }
+
+    .terms-hero h1 {
+        font-size: 45px;
+        margin-bottom: 10px;
+    }
+
+    .terms-hero p {
+        font-size: 17px;
+    }
+
+
+    /* ================= MAIN CONTAINER ================= */
+
+    .terms-container {
+        width: 90%;
+        max-width: 1000px;
+
+        margin: 50px auto;
+    }
+
+
+    /* ================= TERMS CARD ================= */
+
+    .terms-card {
+        background-color: white;
+
+        padding: 40px;
+
+        border-radius: 12px;
+
+        box-shadow:
+            0 5px 20px rgba(0, 0, 0, 0.10);
+    }
+
+
+    /* ================= INTRO ================= */
+
+    .terms-intro {
+        background-color: #f7f2ed;
+
+        padding: 20px;
+
+        border-left: 5px solid #8b5e3c;
+
+        margin-bottom: 35px;
+
+        border-radius: 5px;
+    }
+
+    .terms-intro p {
+        color: #555;
+    }
+
+
+    /* ================= SECTION ================= */
+
+    .terms-section {
+        margin-bottom: 30px;
+    }
+
+    .terms-section h2 {
+        color: #8b5e3c;
+
+        font-size: 25px;
+
+        margin-bottom: 10px;
+    }
+
+    .terms-section p {
+        color: #666;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* ================= LIST ================= */
+
+    .terms-section ul {
+        padding-left: 25px;
+
+        color: #666;
+    }
+
+    .terms-section li {
+        margin-bottom: 8px;
+    }
+
+
+    /* ================= HIGHLIGHT ================= */
+
+    .highlight {
+        font-weight: bold;
+
+        color: #8b5e3c;
+    }
+
+
+    /* ================= LAST UPDATED ================= */
+
+    .last-updated {
+        margin-top: 30px;
+
+        padding-top: 20px;
+
+        border-top: 1px solid #ddd;
+
+        color: #888;
+
+        font-size: 14px;
+    }
+
+
+    /* ================= BUTTON ================= */
+
+    .terms-buttons {
+        text-align: center;
+
+        margin-top: 35px;
+    }
+
+    .terms-btn {
+        display: inline-block;
+
+        padding: 12px 25px;
+
+        background-color: #8b5e3c;
+
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 6px;
+
+        margin: 5px;
+
+        transition: 0.3s;
+    }
+
+    .terms-btn:hover {
+        background-color: #5f3d27;
+
+        color: white;
+    }
+
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 700px) {
+
+        .terms-hero {
+            height: 250px;
+        }
+
+        .terms-hero h1 {
+            font-size: 34px;
+        }
+
+        .terms-hero p {
+            font-size: 15px;
+        }
+
+        .terms-container {
+            width: 92%;
+
+            margin: 30px auto;
+        }
+
+        .terms-card {
+            padding: 25px;
+        }
+
+        .terms-section h2 {
+            font-size: 21px;
+        }
+
+    }
+
+</style>
+{% endblock %}
+
+
+<!-- ================= HERO ================= -->
+{% block content %}
+<section class="terms-hero">
+
+    <div>
+
+        <h1 style="text-align: center;">Terms & Conditions</h1>
+
+        <p style="text-align: center;">
+            Please read our terms carefully before using HomeFurni.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= TERMS CONTENT ================= -->
+
+<section class="terms-container">
+
+    <div class="terms-card">
+
+
+        <!-- INTRODUCTION -->
+
+        <div class="terms-intro">
+
+            <p>
+                Welcome to <span class="highlight">HomeFurni</span>.
+                By accessing or using our website, you agree to
+                follow these Terms & Conditions. If you do not agree
+                with any part of these terms, please do not use our
+                website.
+            </p>
+
+        </div>
+
+
+        <!-- 1 -->
+
+        <div class="terms-section">
+
+            <h2>1. About HomeFurni</h2>
+
+            <p>
+                HomeFurni is a furniture platform that provides
+                information about furniture products including
+                chairs, sofas, beds, tables, wardrobes and dining
+                furniture.
+            </p>
+
+        </div>
+
+
+        <!-- 2 -->
+
+        <div class="terms-section">
+
+            <h2>2. Use of Website</h2>
+
+            <p>
+                You agree to use this website only for lawful
+                purposes. You must not use the website in a way
+                that could damage, disable or interfere with its
+                operation.
+            </p>
+
+            <ul>
+                <li>Do not use the website for illegal activities.</li>
+                <li>Do not attempt to access unauthorized areas.</li>
+                <li>Do not upload harmful or malicious content.</li>
+                <li>Do not misuse other users' information.</li>
+            </ul>
+
+        </div>
+
+
+        <!-- 3 -->
+
+        <div class="terms-section">
+
+            <h2>3. Product Information</h2>
+
+            <p>
+                We try to ensure that product names, descriptions,
+                images and prices displayed on HomeFurni are
+                accurate. However, some information may change
+                without prior notice.
+            </p>
+
+        </div>
+
+
+        <!-- 4 -->
+
+        <div class="terms-section">
+
+            <h2>4. Product Prices</h2>
+
+            <p>
+                Product prices displayed on the website may be
+                updated from time to time. HomeFurni reserves the
+                right to change prices, offers and product
+                availability without prior notice.
+            </p>
+
+        </div>
+
+
+        <!-- 5 -->
+
+        <div class="terms-section">
+
+            <h2>5. Orders</h2>
+
+            <p>
+                When you place an order, you agree to provide
+                correct and complete information. We reserve the
+                right to cancel or reject an order when necessary.
+            </p>
+
+        </div>
+
+
+        <!-- 6 -->
+
+        <div class="terms-section">
+
+            <h2>6. Payments</h2>
+
+            <p>
+                Customers are responsible for providing accurate
+                payment information. Payment processing may be
+                handled through appropriate payment service
+                providers.
+            </p>
+
+        </div>
+
+
+        <!-- 7 -->
+
+        <div class="terms-section">
+
+            <h2>7. Delivery</h2>
+
+            <p>
+                Delivery times may vary depending on the customer's
+                location, product availability and other factors.
+                Estimated delivery dates are not guaranteed unless
+                specifically stated.
+            </p>
+
+        </div>
+
+
+        <!-- 8 -->
+
+        <div class="terms-section">
+
+            <h2>8. Returns and Cancellation</h2>
+
+            <p>
+                Return and cancellation policies may depend on the
+                product and order status. Customers should contact
+                HomeFurni support for information about a specific
+                order.
+            </p>
+
+        </div>
+
+
+        <!-- 9 -->
+
+        <div class="terms-section">
+
+            <h2>9. Intellectual Property</h2>
+
+            <p>
+                All website content, including text, logos, graphics,
+                design and images, may belong to HomeFurni or its
+                respective owners. Content should not be copied or
+                reproduced without permission.
+            </p>
+
+        </div>
+
+
+        <!-- 10 -->
+
+        <div class="terms-section">
+
+            <h2>10. User Accounts</h2>
+
+            <p>
+                If you create an account, you are responsible for
+                keeping your login information secure and for all
+                activities performed through your account.
+            </p>
+
+        </div>
+
+
+        <!-- 11 -->
+
+        <div class="terms-section">
+
+            <h2>11. Privacy</h2>
+
+            <p>
+                We respect your privacy and aim to protect the
+                information provided through our website. Please
+                review our privacy policy for more information
+                about how information may be handled.
+            </p>
+
+        </div>
+
+
+        <!-- 12 -->
+
+        <div class="terms-section">
+
+            <h2>12. Limitation of Liability</h2>
+
+            <p>
+                HomeFurni will make reasonable efforts to maintain
+                the website, but we cannot guarantee that the
+                website will always be available, error-free or
+                completely secure.
+            </p>
+
+        </div>
+
+
+        <!-- 13 -->
+
+        <div class="terms-section">
+
+            <h2>13. Changes to Terms</h2>
+
+            <p>
+                HomeFurni may update these Terms & Conditions when
+                necessary. Changes will become effective when
+                published on this page.
+            </p>
+
+        </div>
+
+
+        <!-- 14 -->
+
+        <div class="terms-section">
+
+            <h2>14. Contact Us</h2>
+
+            <p>
+                If you have any questions about these Terms &
+                Conditions, please contact us.
+            </p>
+
+            <p>
+                <strong>Email:</strong> homefurni@gmail.com
+                <br>
+
+                <strong>Phone:</strong> +91 8769320020
+            </p>
+
+        </div>
+
+
+        <!-- LAST UPDATED -->
+
+        <div class="last-updated">
+
+            Last Updated:
+            September 6, 2026
+
+        </div>
+
+
+        <!-- BUTTONS -->
+
+        <div class="terms-buttons">
+
+            <a
+                href="/"
+                class="terms-btn"
+            >
+                Back to Home
+            </a>
+
+            <a
+                href="/contact/"
+                class="terms-btn"
+            >
+                Contact Us
+            </a>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

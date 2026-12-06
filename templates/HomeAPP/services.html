@@ -1,0 +1,331 @@
+{% extends 'base.html' %}
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}
+    <title>Services </title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+        }
+
+        /* Header */
+        .service-header {
+            background: linear-gradient(135deg, #2c3e50, #4b6584);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .service-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .service-header p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .services-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .services-title h2 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .services-title p {
+            color: #777;
+            font-size: 16px;
+        }
+
+        /* Service Cards */
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 30px 25px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.10);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Icons */
+        .service-icon {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 21px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        /* Bottom Section */
+        .service-bottom {
+            background: white;
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-bottom h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .service-bottom p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: #0d6efd;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #084298;
+            transform: scale(1.05);
+        }
+
+        /* Tablet */
+        @media (max-width: 900px) {
+
+            .service-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .service-header {
+                padding: 45px 20px;
+            }
+
+            .service-header h1 {
+                font-size: 32px;
+            }
+
+            .service-header p {
+                font-size: 15px;
+            }
+
+            .service-container {
+                grid-template-columns: 1fr;
+            }
+
+            .service-bottom {
+                margin: 30px 20px;
+                padding: 30px 20px;
+            }
+
+        }
+
+    </style>
+{% endblock %}
+</head>
+
+<body>
+
+<!-- Header -->
+    <section class="service-header">
+{%  block content%}
+        <h1 style="text-align: center;">Our Services</h1>
+
+        <p style="text-align: center;">
+            At HomeFurni, we provide quality furniture and professional
+            services to make your home comfortable, stylish, and beautiful.
+        </p>
+
+    </section>
+
+
+    <!-- Services -->
+    <section class="services">
+
+        <div class="services-title">
+
+            <h2>What We Offer</h2>
+
+            <p>
+                Discover our complete range of furniture services.
+            </p>
+
+        </div>
+
+
+        <div class="service-container">
+
+            <!-- Service 1 -->
+            <div class="service-card">
+
+                <div class="service-icon">🚚</div>
+
+                <h3>Furniture Delivery</h3>
+
+                <p>
+                    We provide safe and reliable furniture delivery
+                    directly to your home. Our team ensures that your
+                    furniture arrives safely and on time.
+                </p>
+
+            </div>
+
+
+            <!-- Service 2 -->
+            <div class="service-card">
+
+                <div class="service-icon">🛋️</div>
+
+                <h3>Interior Furniture</h3>
+
+                <p>
+                    Get beautiful furniture solutions for your living room,
+                    bedroom, dining room, and office according to your
+                    home style.
+                </p>
+
+            </div>
+
+
+            <!-- Service 3 -->
+            <div class="service-card">
+
+                <div class="service-icon">🎨</div>
+
+                <h3>Custom Furniture</h3>
+
+                <p>
+                    We create customized furniture based on your preferred
+                    design, size, color, and requirements.
+                </p>
+
+            </div>
+
+
+            <!-- Service 4 -->
+            <div class="service-card">
+
+                <div class="service-icon">🔧</div>
+
+                <h3>Furniture Installation</h3>
+
+                <p>
+                    Our professional team provides furniture installation
+                    services to ensure your furniture is properly assembled
+                    and ready to use.
+                </p>
+
+            </div>
+
+
+            <!-- Service 5 -->
+            <div class="service-card">
+
+                <div class="service-icon">💬</div>
+
+                <h3>Customer Support</h3>
+
+                <p>
+                    Our support team is available to answer your questions
+                    and help you with furniture selection and other services.
+                </p>
+
+            </div>
+
+
+            <!-- Service 6 -->
+            <div class="service-card">
+
+                <div class="service-icon">🛠️</div>
+
+                <h3>Furniture Maintenance</h3>
+
+                <p>
+                    We provide maintenance guidance and support to help
+                    you keep your furniture looking beautiful for years.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Bottom -->
+    <section class="service-bottom">
+
+        <h2>Need Our Services?</h2>
+
+        <p>
+            Contact HomeFurni today and let us help you create a
+            comfortable and beautiful home with our quality furniture
+            and professional services.
+        </p>
+
+        <a href="/contact/" class="contact-btn">
+            Contact Us
+        </a>
+
+    </section>
+{% endblock %}
+
+
+
+

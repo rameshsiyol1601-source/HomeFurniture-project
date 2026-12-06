@@ -1,0 +1,564 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    <title>Contact Us - HomeFurni </title>
+
+<style>
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+    }
+
+    /* ================= CONTACT HEADER ================= */
+
+    .contact-header {
+        background: linear-gradient(
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.55)
+        ),
+
+        background-size: cover;
+        background-position: center;
+
+        height: 150px;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        color: white;
+    }
+
+    .contact-header h1 {
+        font-size: 45px;
+        margin-bottom: 10px;
+        color: black;
+    }
+
+    .contact-header p {
+        font-size: 18px;
+        color: black;
+    }
+
+
+    /* ================= MAIN CONTAINER ================= */
+
+    .contact-container {
+        width: 90%;
+        max-width: 1200px;
+
+        margin: 50px auto;
+
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+
+        gap: 35px;
+    }
+
+
+    /* ================= CONTACT INFORMATION ================= */
+
+    .contact-info {
+        background-color: #8b5e3c;
+        color: white;
+
+        padding: 40px;
+
+        border-radius: 12px;
+    }
+
+    .contact-info h2 {
+        font-size: 30px;
+        margin-bottom: 15px;
+    }
+
+    .contact-info > p {
+        line-height: 1.7;
+        margin-bottom: 30px;
+        color: #f5f5f5;
+    }
+
+
+    /* ================= INFO BOX ================= */
+
+    .info-box {
+        display: flex;
+        align-items: flex-start;
+
+        gap: 15px;
+
+        margin-bottom: 25px;
+    }
+
+    .info-icon {
+        font-size: 25px;
+        width: 35px;
+    }
+
+    .info-box h3 {
+        font-size: 17px;
+        margin-bottom: 5px;
+    }
+
+    .info-box p {
+        line-height: 1.5;
+        color: #f5f5f5;
+    }
+
+
+    /* ================= CONTACT FORM ================= */
+
+    .contact-form {
+        background-color: white;
+
+        padding: 40px;
+
+        border-radius: 12px;
+
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .contact-form h2 {
+        font-size: 30px;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+
+    /* ================= FORM GROUP ================= */
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+
+        font-weight: bold;
+
+        margin-bottom: 8px;
+
+        color: #444;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+
+        padding: 13px;
+
+        border: 1px solid #ddd;
+
+        border-radius: 6px;
+
+        font-size: 15px;
+
+        outline: none;
+
+        transition: 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #8b5e3c;
+
+        box-shadow: 0 0 5px rgba(139, 94, 60, 0.25);
+    }
+
+    .form-group textarea {
+        height: 150px;
+
+        resize: vertical;
+    }
+
+
+    /* ================= SUBMIT BUTTON ================= */
+
+    .submit-btn {
+        width: 100%;
+
+        padding: 14px;
+
+        background-color: #8b5e3c;
+
+        border: none;
+
+        border-radius: 6px;
+
+        color: white;
+
+        font-size: 17px;
+
+        cursor: pointer;
+
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background-color: #5f3d27;
+    }
+
+
+    /* ================= MAP / LOCATION ================= */
+
+    .location-section {
+        width: 90%;
+        max-width: 1200px;
+
+        margin: 0 auto 50px;
+
+        background-color: white;
+
+        padding: 30px;
+
+        border-radius: 12px;
+
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+
+        text-align: center;
+    }
+
+    .location-section h2 {
+        margin-bottom: 20px;
+
+        font-size: 28px;
+    }
+
+    .map-box {
+        width: 100%;
+        height: 250px;
+
+        background-color: #eee;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        border-radius: 8px;
+
+        color: #777;
+
+        font-size: 18px;
+    }
+
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 850px) {
+
+        .contact-container {
+            grid-template-columns: 1fr;
+        }
+
+        .contact-header {
+            height: 250px;
+        }
+
+        .contact-header h1 {
+            font-size: 35px;
+        }
+
+    }
+
+
+    @media (max-width: 500px) {
+
+        .contact-container {
+            width: 92%;
+            margin-top: 30px;
+        }
+
+        .contact-info,
+        .contact-form {
+            padding: 25px;
+        }
+
+        .contact-header h1 {
+            font-size: 30px;
+        }
+
+        .contact-header p {
+            font-size: 15px;
+        }
+
+        .location-section {
+            width: 92%;
+        }
+
+    }
+
+</style>
+{% endblock %}
+
+
+<!-- ================= HEADER ================= -->
+{% block content %}
+<section class="contact-header">
+
+    <div>
+
+        <h1 style="text-align: center;">Contact Us</h1>
+
+        <p style="text-align: center;">
+            We would love to hear from you
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+
+<section class="contact-container">
+
+
+    <!-- CONTACT INFORMATION -->
+
+    <div class="contact-info">
+
+        <h2>Get In Touch</h2>
+
+        <p>
+            Have a question about our furniture?
+            Feel free to contact us. Our team will
+            be happy to help you.
+        </p>
+
+
+        <!-- ADDRESS -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                📍
+            </div>
+
+            <div>
+
+                <h3>Address</h3>
+
+                <p>
+                    HomeFurni Furniture Store<br>
+                    Katarj,  Pune, Maharashtra<br>
+                    India-411046
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                📞
+            </div>
+
+            <div>
+
+                <h3>Phone</h3>
+
+                <p>
+                    +91 8769320020
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- EMAIL -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                ✉️
+            </div>
+
+            <div>
+
+                <h3>Email</h3>
+
+                <p>
+                    homefurni@gmail.com
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- BUSINESS HOURS -->
+
+        <div class="info-box">
+
+            <div class="info-icon">
+                🕐
+            </div>
+
+            <div>
+
+                <h3>Business Hours</h3>
+
+                <p>
+                    Monday - Saturday<br>
+                    9:00 AM - 8:00 PM
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONTACT FORM -->
+
+    <div class="contact-form">
+
+        <h2>Send Us a Message</h2>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label for="name">
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label for="email">
+                    Email Address
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PHONE -->
+
+            <div class="form-group">
+
+                <label for="phone">
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="Enter your phone number"
+                >
+
+            </div>
+
+
+            <!-- SUBJECT -->
+
+            <div class="form-group">
+
+                <label for="subject">
+                    Subject
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Enter subject"
+                    required
+                >
+
+            </div>
+
+
+            <!-- MESSAGE -->
+
+            <div class="form-group">
+
+                <label for="message">
+                    Message
+                </label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your message here..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LOCATION ================= -->
+
+<section class="location-section">
+
+    <h2>Our Location</h2>
+
+    <div class="map-box">
+
+        📍 HomeFurni Furniture Store -  Katarj ,Pune, Maharashtra - 411046
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+

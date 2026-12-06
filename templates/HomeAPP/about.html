@@ -1,0 +1,581 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+    <title>about page</title>
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f7f5f2;
+        color: #333;
+    }
+
+    /* ================= HERO SECTION ================= */
+
+    .about-hero {
+        height: 150px;
+
+        background:
+            linear-gradient(
+                rgba(0, 0, 0, 0.55),
+                rgba(0, 0, 0, 0.55)
+            ),
+            url("{% static 'image/about.jpg' %}");
+
+        background-size: cover;
+        background-position: center;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        text-align: center;
+        color: white;
+    }
+
+    .about-hero h1 {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+
+    .about-hero p {
+        font-size: 19px;
+    }
+
+
+    /* ================= ABOUT SECTION ================= */
+
+    .about-container {
+        width: 90%;
+        max-width: 1200px;
+
+        margin: 60px auto;
+
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        gap: 50px;
+
+        align-items: center;
+    }
+
+
+    /* ================= IMAGE ================= */
+
+    .about-image img {
+        width: 100%;
+        height: 400px;
+
+        object-fit: cover;
+
+        border-radius: 12px;
+
+        box-shadow:
+            0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+
+    /* ================= CONTENT ================= */
+
+    .about-content h2 {
+        font-size: 35px;
+        color: #8b5e3c;
+
+        margin-bottom: 20px;
+    }
+
+    .about-content p {
+        font-size: 16px;
+        line-height: 1.8;
+
+        color: #666;
+
+        margin-bottom: 15px;
+    }
+
+
+    /* ================= BUTTON ================= */
+
+    .about-btn {
+        display: inline-block;
+
+        margin-top: 15px;
+
+        padding: 12px 25px;
+
+        background-color: #8b5e3c;
+
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 6px;
+
+        transition: 0.3s;
+    }
+
+    .about-btn:hover {
+        background-color: #5f3d27;
+        color: white;
+    }
+
+
+    /* ================= WHY CHOOSE US ================= */
+
+    .why-section {
+        background-color: white;
+
+        padding: 60px 20px;
+    }
+
+    .why-section h2 {
+        text-align: center;
+
+        font-size: 35px;
+
+        margin-bottom: 40px;
+
+        color: #333;
+    }
+
+
+    /* ================= CARDS ================= */
+
+    .features {
+        width: 90%;
+        max-width: 1200px;
+
+        margin: auto;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 25px;
+    }
+
+    .feature-card {
+        padding: 30px 25px;
+
+        text-align: center;
+
+        border-radius: 10px;
+
+        background-color: #f7f5f2;
+
+        box-shadow:
+            0 5px 15px rgba(0, 0, 0, 0.08);
+
+        transition: 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+
+        box-shadow:
+            0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .feature-icon {
+        font-size: 45px;
+
+        margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+        font-size: 22px;
+
+        margin-bottom: 12px;
+
+        color: #8b5e3c;
+    }
+
+    .feature-card p {
+        color: #777;
+
+        line-height: 1.6;
+    }
+
+
+    /* ================= MISSION SECTION ================= */
+
+    .mission-section {
+        width: 90%;
+        max-width: 1000px;
+
+        margin: 60px auto;
+
+        text-align: center;
+    }
+
+    .mission-section h2 {
+        font-size: 35px;
+
+        color: #8b5e3c;
+
+        margin-bottom: 20px;
+    }
+
+    .mission-section p {
+        font-size: 17px;
+
+        line-height: 1.8;
+
+        color: #666;
+    }
+
+
+    /* ================= STATS ================= */
+
+    .stats-section {
+        background-color: #8b5e3c;
+
+        color: white;
+
+        padding: 50px 20px;
+    }
+
+    .stats {
+        width: 90%;
+        max-width: 1000px;
+
+        margin: auto;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, 1fr);
+
+        gap: 30px;
+
+        text-align: center;
+    }
+
+    .stat h2 {
+        font-size: 38px;
+
+        margin-bottom: 8px;
+    }
+
+    .stat p {
+        font-size: 16px;
+
+        color: #f1e8e0;
+    }
+
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 900px) {
+
+        .about-container {
+            grid-template-columns: 1fr;
+
+            gap: 30px;
+        }
+
+        .about-image img {
+            height: 350px;
+        }
+
+        .features {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+
+    @media (max-width: 600px) {
+
+        .about-hero {
+            height: 280px;
+        }
+
+        .about-hero h1 {
+            font-size: 35px;
+        }
+
+        .about-hero p {
+            font-size: 16px;
+        }
+
+        .about-container {
+            width: 92%;
+            margin: 40px auto;
+        }
+
+        .about-content h2 {
+            font-size: 28px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .stats {
+            grid-template-columns: 1fr;
+        }
+    }
+
+</style>
+{% endblock %}
+
+
+<!-- ================= HERO ================= -->
+{% block content %}
+<section class="about-hero">
+
+    <div>
+
+        <h1 style="text-align: center;">About HomeFurni</h1>
+
+        <p style="text-align: center;">
+            Beautiful furniture for beautiful homes
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT HOMEFURNI ================= -->
+
+<section class="about-container">
+
+
+    <!-- IMAGE -->
+
+    <div class="about-image">
+
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlRGJvG2gqeKqPIBQZpm2El1aijxtFciIgzvxhE5ltns1KGCqb28OE7x0&s" alt="HomeFurni Furniture">
+
+    </div>
+
+
+    <!-- CONTENT -->
+
+    <div class="about-content">
+
+        <h2>Welcome to HomeFurni</h2>
+
+        <p>
+            HomeFurni is a modern furniture platform created
+            to help you find beautiful, comfortable and
+            high-quality furniture for your home.
+        </p>
+
+        <p>
+            From stylish sofas and comfortable beds to
+            dining tables, chairs and wardrobes, we offer
+            furniture designed to make your home more
+            comfortable and attractive.
+        </p>
+
+        <p>
+            Our goal is to provide quality furniture at
+            affordable prices while making your shopping
+            experience simple and convenient.
+        </p>
+
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= WHY CHOOSE US ================= -->
+
+<section class="why-section">
+
+    <h2>Why Choose HomeFurni?</h2>
+
+
+    <div class="features">
+
+
+        <!-- QUALITY -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                ⭐
+            </div>
+
+            <h3>Quality Furniture</h3>
+
+            <p>
+                We focus on providing stylish and durable
+                furniture made with quality materials.
+            </p>
+
+        </div>
+
+
+        <!-- AFFORDABLE -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                💰
+            </div>
+
+            <h3>Affordable Prices</h3>
+
+            <p>
+                Find beautiful furniture at prices that
+                fit comfortably within your budget.
+            </p>
+
+        </div>
+
+
+        <!-- DELIVERY -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🚚
+            </div>
+
+            <h3>Easy Delivery</h3>
+
+            <p>
+                We aim to make furniture delivery simple,
+                convenient and reliable.
+            </p>
+
+        </div>
+
+
+        <!-- DESIGN -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🏠
+            </div>
+
+            <h3>Modern Designs</h3>
+
+            <p>
+                Discover modern designs that complement
+                different home interiors.
+            </p>
+
+        </div>
+
+
+        <!-- SUPPORT -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🤝
+            </div>
+
+            <h3>Customer Support</h3>
+
+            <p>
+                Our team is always ready to help you with
+                your furniture-related questions.
+            </p>
+
+        </div>
+
+
+        <!-- VARIETY -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                🛋️
+            </div>
+
+            <h3>Wide Variety</h3>
+
+            <p>
+                Choose from chairs, sofas, beds, tables,
+                wardrobes and dining furniture.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<!-- ================= MISSION ================= -->
+
+<section class="mission-section">
+
+    <h2>Our Mission</h2>
+
+    <p>
+        Our mission is to make quality furniture accessible
+        to everyone. We want to help customers create
+        comfortable, stylish and welcoming homes with
+        furniture they love.
+    </p>
+
+</section>
+
+
+<!-- ================= STATISTICS ================= -->
+
+<section class="stats-section">
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <h2>500+</h2>
+
+            <p>
+                Furniture Products
+            </p>
+
+        </div>
+
+
+        <div class="stat">
+
+            <h2>1000+</h2>
+
+            <p>
+                Happy Customers
+            </p>
+        </div>
+        <div class="stat">
+
+            <h2>24/7</h2>
+
+            <p>
+                Customer Support
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+{% endblock %}
+
